@@ -1,6 +1,6 @@
 # Shared GitHub workflows
 
-Reusable GitHub Actions workflows and composite actions for the Vestio projects
+Reusable GitHub Actions workflows and composite actions for the Vestyy projects
 in the `yola-org` organization. Repositories in the organization call them
 directly instead of copying CI code into every project.
 
