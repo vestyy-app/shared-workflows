@@ -38,7 +38,7 @@ yola-org/shared-workflows
 yola-org/aws-infra
 yola-org/vestio-web
 yola-org/vestio-backend
-yola-org/lambda-image-optimizer
+yola-org/listing-processor-function
 ```
 
 Push tags as well (`git push --tags`) if you want version streams to continue
@@ -84,7 +84,7 @@ anything.
 | Repository | Variable | Required | Purpose |
 | --- | --- | --- | --- |
 | all | `AWS_REGION` | no | repository variable (not a secret); the AWS workflows read `vars.AWS_REGION` automatically and fall back to `ca-central-1` |
-| lambda-image-optimizer | `ECR_REGISTRY` | no | defaults to `<account>.dkr.ecr.<region>.amazonaws.com` |
+| listing-processor-function | `ECR_REGISTRY` | no | defaults to `<account>.dkr.ecr.<region>.amazonaws.com` |
 | all | `RELEASE_BRANCH` | no | release branch for `reusable-release-gate.yml`; defaults to `main` |
 | all | `REQUIRE_MERGED_PR` | no | `true` by default; set to `false` to allow direct pushes to release |
 
@@ -113,7 +113,7 @@ not work.
 The AWS workflows pass these keys to the `aws-auth` action, which fails with a
 clear message when either one is missing. Create a dedicated IAM user for CI
 with only the permissions each pipeline needs (ECR push for
-`lambda-image-optimizer`, Terraform apply permissions for `aws-infra`) and store
+`listing-processor-function`, Terraform apply permissions for `aws-infra`) and store
 its programmatic access keys as the two secrets above. Rotate the keys
 periodically.
 
@@ -142,12 +142,12 @@ permissions; the Terraform user needs the permissions for the resources in
 
 ## Example pipelines
 
-### lambda-image-optimizer
+### listing-processor-function
 
 * Every push/PR: Gradle test + shadow JAR.
 * Push to `main`, app files changed: version calculation → Docker build/push to
   ECR (`<version>` and `latest`) → annotated tag → PR bumping
-  `image_optimizer_image_tag` in `aws-infra` `dev`.
+  `listing_processor_image_tag` in `aws-infra` `dev`.
 * App-change filter (`reusable-changed-paths.yml`): `src/`, `docker/`,
   `build.gradle(.kts)`, `settings.gradle(.kts)`, `gradle.properties`,
   `gradlew(.bat)`, `gradle/`, `buildSrc/`, `Dockerfile`, `.dockerignore`.

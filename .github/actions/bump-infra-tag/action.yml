@@ -9,7 +9,7 @@ inputs:
     description: Component name used in the branch, commit and PR title.
     required: true
   tf-var-key:
-    description: Terraform variable to update, e.g. image_optimizer_image_tag.
+    description: Terraform variable to update, e.g. listing_processor_image_tag.
     required: true
   version:
     description: New image tag.
