@@ -197,3 +197,14 @@ Run the replacement in this repository as well. Otherwise a consumer calling
 ## Licence
 
 MIT — see [LICENCE](./LICENCE).
+
+### Shared infrastructure release tags
+
+`bump-infra-tag` defaults to the root `release.tfvars` in `aws-infra`. Component
+release PRs update that file on `dev`; promoting dev to prod carries the same tags
+without a second version-bump PR. CI selects the environment directory independently.
+
+For migration, callers explicitly passing `envs/dev/terraform.tfvars` are redirected
+to `release.tfvars` only when the old file is absent and the shared file exists.
+Publish this action before migrating the infra repository. Existing repositories
+with the old file keep their current behavior.

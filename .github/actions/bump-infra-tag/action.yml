@@ -28,7 +28,7 @@ inputs:
   target-file:
     description: tfvars file to edit.
     required: false
-    default: 'envs/dev/terraform.tfvars'
+    default: 'release.tfvars'
   env-label:
     description: Environment label used in branch/commit/PR names.
     required: false
@@ -84,6 +84,12 @@ runs:
         git config user.name "${GIT_USER_NAME}"
         git config user.email "${GIT_USER_EMAIL}"
         git checkout -B "$BRANCH"
+
+        # Compatibility for release workflows still passing the previous dev path.
+        # Only redirect after the infra repository has migrated to shared releases.
+        if [ "$TARGET_FILE" = "envs/dev/terraform.tfvars" ] && [ ! -f "$TARGET_FILE" ] && [ -f release.tfvars ]; then
+          TARGET_FILE=release.tfvars
+        fi
 
         if [ ! -f "$TARGET_FILE" ]; then
           echo "::error::${TARGET_FILE} not found in ${REPOSITORY}"
