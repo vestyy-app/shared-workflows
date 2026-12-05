@@ -20,7 +20,7 @@ inputs:
   repository:
     description: Infra repository in owner/name form.
     required: false
-    default: 'yola-org/aws-infra'
+    default: 'vestyy-app/cloud-infrastructure'
   target-branch:
     description: Base branch for the pull request.
     required: false

@@ -1,6 +1,6 @@
 # Setup and consumer guide
 
-One-time configuration for `yola-org/shared-workflows` and the repositories that
+One-time configuration for `vestyy-app/shared-workflows` and the repositories that
 consume it. See [README.md](./README.md) for the available workflows, actions
 and caller examples.
 
@@ -31,14 +31,14 @@ shared-workflows/
 
 ## 1. Create the repositories
 
-Create these private repositories under `yola-org`:
+Create these private repositories under `vestyy-app`:
 
 ```text
-yola-org/shared-workflows
-yola-org/aws-infra
-yola-org/vestio-web
-yola-org/vestio-backend
-yola-org/listing-processor-function
+vestyy-app/shared-workflows
+vestyy-app/cloud-infrastructure
+vestyy-app/web-app
+vestyy-app/backend-server
+vestyy-app/listing-processor-function
 ```
 
 Push tags as well (`git push --tags`) if you want version streams to continue
@@ -46,16 +46,16 @@ from the current release instead of starting at `1.0.0`.
 
 ## 2. Allow cross-repository workflows
 
-In `yola-org/shared-workflows` → **Settings → Actions → General → Access**,
-choose **Accessible from repositories in the yola-org organization**.
+In `vestyy-app/shared-workflows` → **Settings → Actions → General → Access**,
+choose **Accessible from repositories in the vestyy-app organization**.
 
 Without this, a private shared repository cannot be resolved by consumers and
 the calling job fails with `workflow not found`.
 
-This is the supported path for all `yola-org` repositories. The caller uses:
+This is the supported path for all `vestyy-app` repositories. The caller uses:
 
 ```yaml
-uses: yola-org/shared-workflows/.github/workflows/reusable-gradle.yml@main
+uses: vestyy-app/shared-workflows/.github/workflows/reusable-gradle.yml@main
 ```
 
 and can use `secrets: inherit`, because the caller and called workflow are in
@@ -71,8 +71,8 @@ git tag -a v1 -m "shared-workflows v1"
 git push origin v1
 
 # Run this in shared-workflows AND in every consumer repository.
-grep -rl 'yola-org/shared-workflows.*@main' .github |
-  xargs sed -i 's#\(yola-org/shared-workflows/[^@]*\)@main#\1@v1#g'
+grep -rl 'vestyy-app/shared-workflows.*@main' .github |
+  xargs sed -i 's#\(vestyy-app/shared-workflows/[^@]*\)@main#\1@v1#g'
 ```
 
 Run the replacement in this repository as well. Otherwise `reusable-*.yml@v1`
@@ -103,7 +103,7 @@ with:
 | --- | --- | --- |
 | all | `AWS_ACCESS_KEY_ID` | static AWS access key ID |
 | all | `AWS_SECRET_ACCESS_KEY` | static AWS secret access key |
-| all | `INFRA_GITHUB_TOKEN` | PAT with **Contents: write** on the repository and **Contents: write** + **Pull requests: write** on `yola-org/aws-infra`; used for tag pushes and infra bumps. Falls back to `GITHUB_TOKEN` for tags when unset. |
+| all | `INFRA_GITHUB_TOKEN` | PAT with **Contents: write** on the repository and **Contents: write** + **Pull requests: write** on `vestyy-app/cloud-infrastructure`; used for tag pushes and infra bumps. Falls back to `GITHUB_TOKEN` for tags when unset. |
 
 All entries above must be stored under **Settings → Secrets and variables →
 Actions → Secrets**. `INFRA_GITHUB_TOKEN` is read as

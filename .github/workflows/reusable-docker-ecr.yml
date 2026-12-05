@@ -101,7 +101,7 @@ jobs:
           path: ${{ inputs.artifact-path }}
 
       - name: Configure AWS credentials
-        uses: yola-org/shared-workflows/.github/actions/aws-auth@main
+        uses: vestyy-app/shared-workflows/.github/actions/aws-auth@main
         with:
           aws-region: ${{ inputs.aws-region }}
           access-key-id: ${{ secrets.AWS_ACCESS_KEY_ID }}

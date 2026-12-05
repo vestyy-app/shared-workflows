@@ -32,6 +32,6 @@ jobs:
         with:
           fetch-depth: 0
       - id: filter
-        uses: yola-org/shared-workflows/.github/actions/changed-paths@main
+        uses: vestyy-app/shared-workflows/.github/actions/changed-paths@main
         with:
           patterns: ${{ inputs.patterns }}

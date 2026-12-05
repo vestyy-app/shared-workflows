@@ -1,7 +1,7 @@
 # Shared GitHub workflows
 
 Reusable GitHub Actions workflows and composite actions for the Vestio projects
-in the `yola-org` organization. Repositories in the organization call them
+in the `vestyy-app` organization. Repositories in the organization call them
 directly instead of copying CI code into every project.
 
 See [SETUP.md](./SETUP.md) for the one-time repository setup, required
@@ -40,8 +40,8 @@ another repository with a job-level `uses:`.
 A consumer in the same organization references the full path:
 
 ```text
-yola-org/shared-workflows/.github/workflows/<workflow>.yml@<ref>
-yola-org/shared-workflows/.github/actions/<action>@<ref>
+vestyy-app/shared-workflows/.github/workflows/<workflow>.yml@<ref>
+vestyy-app/shared-workflows/.github/actions/<action>@<ref>
 ```
 
 `<ref>` is a branch, tag or commit SHA in **this** repository. Use `@main` while
@@ -69,17 +69,17 @@ permissions:
 jobs:
   version:
     if: github.ref == 'refs/heads/main'
-    uses: yola-org/shared-workflows/.github/workflows/reusable-version.yml@main
+    uses: vestyy-app/shared-workflows/.github/workflows/reusable-version.yml@main
     with:
       tag: false
     secrets: inherit
 
   test:
-    uses: yola-org/shared-workflows/.github/workflows/reusable-gradle.yml@main
+    uses: vestyy-app/shared-workflows/.github/workflows/reusable-gradle.yml@main
 
   docker:
     needs: [version, test]
-    uses: yola-org/shared-workflows/.github/workflows/reusable-docker-ecr.yml@main
+    uses: vestyy-app/shared-workflows/.github/workflows/reusable-docker-ecr.yml@main
     with:
       image-name: vestio/my-service
       version: ${{ needs.version.outputs.version }}
@@ -97,7 +97,7 @@ regular expression matched against each changed path:
 ```yaml
 jobs:
   changes:
-    uses: yola-org/shared-workflows/.github/workflows/reusable-changed-paths.yml@main
+    uses: vestyy-app/shared-workflows/.github/workflows/reusable-changed-paths.yml@main
     with:
       patterns: '(^|/)(src/|docker/|build\.gradle|gradlew|gradle/|Dockerfile)'
 
@@ -123,7 +123,7 @@ jobs:
     permissions:
       contents: read
       pull-requests: read
-    uses: yola-org/shared-workflows/.github/workflows/reusable-release-gate.yml@main
+    uses: vestyy-app/shared-workflows/.github/workflows/reusable-release-gate.yml@main
     with:
       base-branch: ${{ vars.RELEASE_BRANCH || 'main' }}
       require-merged-pr: ${{ vars.REQUIRE_MERGED_PR != 'false' }}
@@ -159,7 +159,7 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v7
-      - uses: yola-org/shared-workflows/.github/actions/aws-auth@main
+      - uses: vestyy-app/shared-workflows/.github/actions/aws-auth@main
         with:
           aws-region: ${{ vars.AWS_REGION }}
           access-key-id: ${{ secrets.AWS_ACCESS_KEY_ID }}
@@ -187,8 +187,8 @@ Create a tag in this repository, then replace `@main` in consumer repositories
 git tag -a v1 -m "shared-workflows v1"
 git push origin v1
 
-grep -rl 'yola-org/shared-workflows.*@main' .github |
-  xargs sed -i 's#\(yola-org/shared-workflows/[^@]*\)@main#\1@v1#g'
+grep -rl 'vestyy-app/shared-workflows.*@main' .github |
+  xargs sed -i 's#\(vestyy-app/shared-workflows/[^@]*\)@main#\1@v1#g'
 ```
 
 Run the replacement in this repository as well. Otherwise a consumer calling
